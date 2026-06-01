@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Local editor files
+.vscode/
+.idea/
+
+# Project data and generated artifacts
+pytorch-nested-unet/data/
+pytorch-nested-unet/inputs/*
+pytorch-nested-unet/models/*
+pytorch-nested-unet/outputs/*
+
+!pytorch-nested-unet/inputs/.gitkeep
+!pytorch-nested-unet/models/.gitkeep
+!pytorch-nested-unet/outputs/.gitkeep
