@@ -208,8 +208,12 @@ def main():
 
         pd.DataFrame(log).to_csv('models/%s/log.csv' % config['name'], index=False)
 
+        # Save the latest epoch weights to model.pth, so the file reflects the final epoch.
+        torch.save(model.state_dict(), 'models/%s/model.pth' % config['name'])
+
+        # Also keep the best validation dice checkpoint in a separate file.
         if val_log['dice'] > best_dice:
-            torch.save(model.state_dict(), 'models/%s/model.pth' % config['name'])
+            torch.save(model.state_dict(), 'models/%s/model_best.pth' % config['name'])
             best_dice = val_log['dice']
             print("=> saved best model")
 
